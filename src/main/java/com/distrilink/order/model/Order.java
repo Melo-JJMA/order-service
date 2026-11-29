@@ -38,4 +38,8 @@ public class Order {
 
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal total;
+
+    public void cancel() {
+        status = OrderStatus.CANCELLED.name();
+    }
 }

@@ -74,6 +74,11 @@ public class GlobalExceptionHandler {
                         "El método " + ex.getMethod() + " no está permitido en esta ruta", null));
     }
 
+    @ExceptionHandler(OrderConflictException.class)
+    public ResponseEntity<ApiResponse<Void>> handleOrderConflict(OrderConflictException ex) {
+        return build(HttpStatus.CONFLICT, ErrorCode.CONFLICT, ex.getMessage(), null);
+    }
+
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiResponse<Void>> handleConflict(DataIntegrityViolationException ex) {
         return build(HttpStatus.CONFLICT, ErrorCode.CONFLICT,
